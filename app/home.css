@@ -63,3 +63,64 @@
 @media (min-width:681px) {
   .home-cardBody h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; }
 }
+
+/* Wide, four-card homepage only. The upper paper and landscape meet at
+   the quiet strip 61% down the painting, even when search adds rows. */
+@media (min-width:1081px) {
+  .livi-page:has(> .home-content) {
+    --postcard: url("/campus/postcard.webp");
+    --gutter: max(7.5vw, (100vw - 2100px) / 2);
+    background:var(--livi-paper);
+  }
+  .livi-page:has(> .home-content) > .livi-topbar {
+    padding-inline:var(--gutter);
+  }
+  .livi-page > .home-content {
+    position:relative;
+    isolation:isolate;
+    flex:1 0 auto;
+    max-width:none;
+    padding:clamp(20px,3.2vh,50px) var(--gutter) 0;
+    background:var(--postcard) center top / 100% 163.9344% no-repeat;
+  }
+  .livi-page > .home-content::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(to right, transparent, #fff8ed 7%, transparent 20%, transparent 80%, #fff8ed 93%, transparent);
+  }
+  .livi-page:has(> .home-content)::after {
+    width:100%;
+    aspect-ratio:auto;
+    height:clamp(200px,32vh,22vw);
+    max-height:none;
+    background:var(--postcard) center bottom / 100% 256.4103% no-repeat;
+    mix-blend-mode:normal;
+  }
+  .home-content .home-heading { margin-bottom:clamp(18px,2.7vh,38px); }
+  .home-content .home-heading h1 { font-size:clamp(40px,3.65vw,76px); }
+  .home-content .home-heading time { font-size:clamp(15px,1.05vw,21px); }
+  .home-content .home-hallGrid { gap:clamp(14px,1.1vw,28px); }
+  .home-content .home-hallLink {
+    background:#fffbf3;
+    box-shadow:0 4px 14px #6937130d, 0 1px 2px #6937130c;
+  }
+  .home-content .home-hallArt { aspect-ratio:1.48; }
+  .home-content .home-cardBody {
+    padding:clamp(14px,1.12vw,26px);
+    font-size:clamp(13px,1vw,20px);
+  }
+  .home-content .home-cardBody h2 { font-size:clamp(24px,2.25vw,54px); gap:2px 6px; }
+  .home-content .home-cardBody h2 small,.home-content .home-time { font-size:clamp(12px,.84vw,17px); }
+  .home-content .home-arrow { right:1vw; bottom:1.1vw; }
+  .home-content footer { font-size:clamp(14px,.94vw,19px); margin-top:clamp(16px,2.6vh,32px); }
+}
+@media (min-width:1081px) and (max-width:1440px) {
+  .home-content .home-cardBody { padding-inline:1vw; }
+  .home-content .home-cardBody h2 { font-size:clamp(20px,3.5vw - 18px,32px); }
+  .home-content .home-cardBody h2 small { font-size:clamp(11px,.84vw,12px); }
+  .home-content .home-heading { margin-bottom:16px; }
+  .livi-page:has(> .home-content)::after { height:min(30vh,22vw); }
+}
