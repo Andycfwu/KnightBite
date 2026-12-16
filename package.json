@@ -18,25 +18,25 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
-    "next": "15.5.25",
+    "next": "15.5.31",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "sharp": "0.35.4"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "15.5.25",
+    "@next/eslint-plugin-next": "15.5.31",
     "@playwright/test": "1.63.0",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.20",
-    "eslint": "10.10.0",
+    "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "postcss": "8.5.28",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.13",
     "typescript": "^5.8.2",
-    "typescript-eslint": "8.70.0"
+    "typescript-eslint": "8.76.0"
   },
   "overrides": {
     "postcss": "$postcss"
