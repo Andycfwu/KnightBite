@@ -1,20 +1,28 @@
-.home-content { max-width: 1336px; margin: auto; padding: clamp(24px,6vh,74px) 32px; }
+.home-content { max-width: 1336px; margin: auto; padding: clamp(24px,5vh,54px) 32px 24px; }
 .home-heading,.home-filterBar,.home-content footer,.home-arrow,.home-cardSource,.home-filters { display:flex; align-items:center; gap:14px; }
 .home-heading { margin-bottom:24px; }
 .home-heading h1 { margin-right:auto; }
 .home-heading time,.home-content footer,.home-resultCount { color:var(--livi-muted); font-size:14px; }
-.home-heading button { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--livi-border); background:white; }
+.home-heading button { display:grid; place-items:center; width:44px; height:44px; border-radius:10px; border:1px solid var(--line); background:var(--card); }
 .home-content svg { width:19px; height:19px; }
 .home-hallGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-.home-hallLink,.home-loadingCard { display:flex; flex-direction:column; height:100%; border-radius:14px; overflow:hidden; background:white; border:1px solid var(--livi-border); transition:border-color .16s; }
+.home-hallLink,.home-loadingCard { display:flex; flex-direction:column; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--card); border:1px solid var(--line); transition:border-color .16s; }
 .home-hallLink:hover,.home-heading button:hover { border-color:var(--livi-accent); }
-.home-mapPreview,.home-loadingMap { height:clamp(182px,16vw,231px); padding:18px; background:#f4f2ed; }
-.home-mapImage { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
-.home-cardBody,.home-loadingBody { padding:20px; flex:1; color:var(--livi-muted); font-size:13px; }
-.home-cardBody h2 { color:var(--livi-ink); font-size:22px; font-weight:650; letter-spacing:-.8px; margin-bottom:5px; }
+.home-loadingMap { height:clamp(182px,16vw,231px); padding:18px; background:#f4f2ed; }
+.home-hallArt img { width:100%; height:100%; object-fit:cover; }
+.home-cardBody,.home-loadingBody { padding:14px 18px 18px; flex:1; color:var(--livi-muted); font-size:13px; }
+.home-cardBody h2 { color:var(--livi-ink); font-size:clamp(23px,2.2vw,32px); font-weight:650; letter-spacing:-.8px; margin-bottom:5px; }
 .home-cardSource { gap:6px; margin-top:4px; flex-wrap:wrap; }
 .home-time { font-size:12px; }
-.home-arrow { margin:0 20px; padding:15px 0; justify-content:space-between; color:var(--livi-accent); font-size:14px; font-weight:600; border-top:1px solid var(--livi-border); }
+.home-arrow { position:absolute; bottom:15px; right:14px; color:var(--livi-accent); }
+.home-arrow svg { width:24px; height:24px; }
+.home-cardSource { padding-right:24px; }
+.home-hallArt { aspect-ratio:1.52; overflow:hidden; }
+.home-heading time { font-weight:600; color:var(--livi-ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .home-hallArt img { transition:transform .3s; }
+  .home-hallLink:hover img { transform:scale(1.04); }
+}
 .home-content footer { margin-top:24px; flex-wrap:wrap; }
 .home-content footer a { text-decoration:underline; text-underline-offset:3px; }
 .home-content footer > a { margin-left:auto; }
@@ -27,25 +35,31 @@
 .home-empty button { color:var(--livi-accent); padding:12px; }
 @media (min-width:681px) and (max-width:1080px) {
   .home-hallGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .home-mapPreview { height:150px; }
 }
 @media (max-width:680px) {
   .home-content { padding:16px; }
   .home-heading { gap:8px; margin-bottom:12px; flex-wrap:wrap; }
   .home-heading time { font-size:12px; }
   .home-hallGrid { grid-template-columns:100%; gap:10px; }
-  .home-hallLink,.home-loadingCard { flex-direction:row; align-items:center; padding:10px; gap:12px; min-height:108px; }
-  .home-mapPreview,.home-loadingMap { width:24%; height:84px; padding:3px; border-radius:9px; }
+  .home-hallLink,.home-loadingCard { flex-direction:row; align-items:center; gap:12px; min-height:clamp(100px,14vh,132px); }
+  .home-loadingMap { width:24%; height:84px; padding:3px; border-radius:9px; }
   .home-cardBody,.home-loadingBody { padding:0; font-size:12px; }
-  .home-cardBody h2 { font-size:18px; margin-bottom:2px; }
+  .home-cardBody h2 { font-size:21px; margin-bottom:4px; }
   .home-cardSource { margin-top:2px; }
   .home-time,.home-arrow span { display:none; }
-  .home-arrow { border:0; margin:0; padding:0; }
+  .home-hallArt { width:36%; aspect-ratio:auto; position:relative; align-self:stretch; }
+  .home-hallArt img { position:absolute; inset:0; }
+  .home-cardBody { padding:8px 6px 8px 0; }
+  .home-arrow { right:8px; bottom:7px; }
+  .home-arrow svg { width:19px; }
+  .home-cardBody h2 small { margin-top:2px; }
+  .home-heading time { order:3; width:100%; font-weight:500; }
+  .home-heading { row-gap:0; }
   .home-content footer { margin-top:16px; font-size:13px; gap:6px 14px; }
   .home-content footer > a { margin:0; }
 }
 
-.home-cardBody h2 small { display:block; font-size:12px; letter-spacing:0; font-weight:450; color:var(--livi-muted); }
+.home-cardBody h2 small { display:block; font-size:12px; letter-spacing:0; font-family:system-ui,sans-serif; font-weight:450; color:var(--livi-muted); }
 @media (min-width:681px) {
   .home-cardBody h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; }
 }

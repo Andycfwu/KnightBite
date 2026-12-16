@@ -2,6 +2,17 @@ import { foodLabel } from "@/lib/food-label";
 import { formatNutrient, multiplyNutrition } from "@/lib/nutrition";
 import { PlateItem } from "@/lib/types";
 
+// Decorative artwork only. Never infer ingredients or nutrition from a name.
+function plateArt(name: string) {
+  const label = name.trim().toLowerCase();
+  if (/^(roasted |sliced )?turkey breast$/.test(label)) return "turkey";
+  if (/^(sliced |shredded )?cheddar( cheese)?$/.test(label)) return "cheese";
+  if (/^romaine( lettuce)?$/.test(label)) return "lettuce";
+  if (/^(fresh |red |green )?apples?$/.test(label)) return "apple";
+  if (label.endsWith("pizza")) return "pizza";
+  return "plate";
+}
+
 type PlateItemRowProps = {
   item: PlateItem;
   onIncrement: (itemId: string) => void;
@@ -16,6 +27,7 @@ export function PlateItemRow({ item, onIncrement, onDecrement, onRemove, detaile
   return (
     <article className={`plate-foodCard${detailed ? " is-detailed" : ""}`}>
       <div className="plate-foodHeading">
+        <span aria-hidden="true" className="plate-art" style={{backgroundImage: `url(/campus/${plateArt(item.name)}.webp)`}} />
         <div><h3>{foodLabel(item.name)}</h3><p>{item.servingSize ?? "Serving size unavailable"}</p></div>
         <button type="button" aria-label={`Remove ${item.name}, ${portion}`} onClick={() => onRemove(item.itemId)} className="plate-removeItem">Remove</button>
       </div>

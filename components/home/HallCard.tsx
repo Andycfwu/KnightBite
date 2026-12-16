@@ -27,9 +27,9 @@ export function HallCard({ hall, href, status, priority = false }: HallCardProps
 
   return <article className="home-hallCard" aria-labelledby={`home-${hall.id}-title`}>
     <Link href={href} className="home-hallLink" aria-label={`Explore ${hall.name} map and menu`} aria-describedby={`home-${hall.id}-meta home-${hall.id}-hours`}>
-      <div className="home-mapPreview">
-        <Image src={map.image.src} alt={`${map.name} station layout preview`} width={map.image.width} height={map.image.height}
-          sizes="(max-width: 680px) 90px, 300px" priority={priority} className="home-mapImage" />
+      <div className="home-hallArt">
+        <Image src={`/campus/${hall.id}.webp`} alt="" width={720} height={477} unoptimized
+          priority={priority} />
       </div>
       <div className="home-cardBody" data-hours={status?.state}>
         <h2 id={`home-${hall.id}-title`}>{title}{hall.shortName !== title && <small>{hall.shortName}</small>}</h2>
@@ -42,7 +42,7 @@ export function HallCard({ hall, href, status, priority = false }: HallCardProps
           <span className="sr-only">{map.campus} · {map.zones.length} mapped stations</span>
         </div>
       </div>
-      <span className="home-arrow"><span>View menu</span><DiningIcon name="arrow" /></span>
+      <span className="home-arrow"><DiningIcon name="arrow" /></span>
     </Link>
   </article>;
 }

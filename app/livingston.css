@@ -1,14 +1,10 @@
 /* Shared dining-hall explorer. Typography inherits the app's existing system font. */
-.livi-shell { min-height: 100vh; background: #faf9f7; }
-.livi-page { --livi-paper: #faf9f7; --livi-ink: #202221; --livi-muted: #6b6d69; --livi-accent: #b11f24; --livi-border: #ecebe7; color: var(--livi-ink); }
+.livi-shell { min-height: 100vh; background: #fff8ed; }
+.livi-page { --livi-paper: #fff8ed; --livi-ink: #211c18; --livi-muted: #61564d; --livi-accent: #ab0024; --livi-border: #d8c5b2; color: var(--livi-ink); }
 .livi-page button:focus-visible, .livi-page a:focus-visible, .livi-page summary:focus-visible, .livi-page [tabindex]:focus-visible, .livi-search:focus-within { outline: 2px solid var(--livi-accent); outline-offset: 4px; }
 .livi-page button:disabled { cursor: not-allowed; opacity: .4; }
 .livi-page svg { flex-shrink: 0; }
 .livi-brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.livi-brandMark { display: flex; align-items: baseline; justify-content: center; height: 38px; width: 38px; border-radius: 12px; background: var(--livi-accent); color: white; font-size: 25px; font-weight: 750; letter-spacing: -3px; box-shadow: 0 3px 8px #b11f2420; }
-.livi-brandMark > span { font-size: 18px; margin-left: 1px; }
-.livi-wordmark { font-size: 20px; line-height: 1.1; font-weight: 650; letter-spacing: -.7px; }
-.livi-wordmark small { display: block; font-size: 9px; color: var(--livi-accent); letter-spacing: 1.7px; font-weight: 600; margin-top: 6px; }
 .livi-hallPicker { position: relative; flex-shrink: 0; }
 .livi-hallPicker summary { display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-radius: 12px; background: #f2f1ef; cursor: pointer; list-style: none; }
 .livi-hallPicker summary::-webkit-details-marker { display: none; }
@@ -86,7 +82,7 @@
 .livi-legend button[data-menu-state="empty"] { background: #eeedea; color: #50504d; }
 .livi-legend button[data-menu-state="empty"][aria-pressed="true"] { background: #e0dfdc; outline: 2px solid #777; outline-offset: -2px; }
 .livi-legend button[data-menu-state="empty"] .livi-legendNumber { color: #50504d; background: #deddd9; }
-.livi-page { min-height:100dvh; --livi-muted:#60635f; --livi-border:#e3e2dc; background:var(--livi-paper); }
+.livi-page { min-height:100dvh; background:var(--livi-paper); }
 .livi-page h1 { font-size:29px; font-weight:660; letter-spacing:-1.2px; }
 .livi-topbar { display:flex; align-items:center; gap:24px; max-width:100%; background:white; border-bottom:1px solid var(--livi-border); padding:8px max(24px,calc((100% - 1420px)/2)); min-height:64px; position:relative; z-index:30; }
 .main-nav,.main-nav > * { display:flex; gap:8px; align-items:center; }
@@ -181,7 +177,7 @@ details[open] .livi-foodTitle::after { transform:rotate(180deg); }
   .livi-page { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
   .livi-page h1 { font-size:23px; letter-spacing:-.8px; }
   .livi-topbar { padding:6px 16px; min-height:56px; }
-  .livi-topbar:has(.livi-hallPicker) .livi-brand { display:none; }
+  .livi-topbar:has(.livi-hallPicker) { flex-wrap:wrap; gap:0; }
   .livi-hallPicker { min-width:0; flex-shrink:1; }
   .livi-hallPicker summary { background:none; padding:0; gap:6px; }
   .livi-hallOptions { width:min(320px,100vw - 32px); }
