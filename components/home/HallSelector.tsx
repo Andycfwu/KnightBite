@@ -5,18 +5,16 @@ import { DiningHall, DiningHallId } from "@/lib/types";
 
 type HallSelectorProps = {
   halls: DiningHall[];
-  blurbs: Record<DiningHallId, string>;
   statusByHall?: Partial<Record<DiningHallId, HallCardStatus>>;
 };
 
-export function HallSelector({ halls, blurbs, statusByHall }: HallSelectorProps) {
+export function HallSelector({ halls, statusByHall }: HallSelectorProps) {
   return (
     <div className="home-hallGrid">
       {halls.map((hall, index) => (
         <HallCard
           key={hall.id}
           hall={hall}
-          description={blurbs[hall.id]}
           href={`/hall/${hall.id}` as Route}
           status={statusByHall?.[hall.id]}
           priority={index < 2}

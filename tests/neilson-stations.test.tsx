@@ -71,9 +71,9 @@ test("Neilson uses the shared menu and plate controls with real data and honest 
   assert.match(html, /aria-label="Add SALAD BAR test dish"/);
   assert.match(html, /aria-controls="neilson-food-panel"/);
   assert.match(html, /Search all Neilson menu items/);
-  assert.match(html, /aria-label="Open plate"/);
+  assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /More stations/);
-  assert.match(html, /List view/);
+  assert.match(html, />Menu</);
   assert.match(html, /Retrieved/);
   const sample = render({ ...menu, isLiveData: false });
   assert.match(sample, /Sample menu/);

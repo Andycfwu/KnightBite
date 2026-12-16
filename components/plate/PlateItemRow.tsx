@@ -1,3 +1,4 @@
+import { foodLabel } from "@/lib/food-label";
 import { formatNutrient, multiplyNutrition } from "@/lib/nutrition";
 import { PlateItem } from "@/lib/types";
 
@@ -15,7 +16,7 @@ export function PlateItemRow({ item, onIncrement, onDecrement, onRemove, detaile
   return (
     <article className={`plate-foodCard${detailed ? " is-detailed" : ""}`}>
       <div className="plate-foodHeading">
-        <div><h3>{item.name}</h3><p>{item.servingSize ?? "Serving size unavailable"}</p></div>
+        <div><h3>{foodLabel(item.name)}</h3><p>{item.servingSize ?? "Serving size unavailable"}</p></div>
         <button type="button" aria-label={`Remove ${item.name}, ${portion}`} onClick={() => onRemove(item.itemId)} className="plate-removeItem">Remove</button>
       </div>
       <div className="plate-foodBottom">

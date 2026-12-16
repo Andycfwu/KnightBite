@@ -14,11 +14,15 @@ test.beforeEach(async({context})=>{
 test('menu portions, missing nutrients, plate snapshots and keyboard dialog',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/hall/busch');
-  await page.getByRole('button',{name:'Full menu',exact:true}).click();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
   const rice=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic rice',exact:true})});
   await expect(rice).toHaveCount(2);
+  const values = rice.first().locator('summary .wide-value');
+  await expect(values.first()).toBeVisible();
+  await expect(values.last()).toBeVisible();
+  await expect(values).toHaveText(['30g carbs', '0g fat']);
   await rice.nth(0).getByRole('button').click();await rice.nth(1).getByRole('button').click();
-  const opener=page.getByRole('button',{name:'View your plate',exact:true});await opener.focus();await page.keyboard.press('Enter');
+  const opener=page.getByRole('button',{name: /^My plate/});await opener.focus();await page.keyboard.press('Enter');
   const dialog=page.getByRole('dialog',{name:'My Plate'});await expect(dialog).toBeVisible();
   await expect(dialog.getByText('360 kcal',{exact:true})).toBeVisible();
   await expect(dialog.getByRole('button',{name:'Increase quantity of Synthetic rice, 1 cup',exact:true})).toBeVisible();
@@ -43,6 +47,8 @@ test('normal preferences persist, have checked state, synchronize tabs and clear
   const second=await context.newPage();await second.goto('/profile');await expect(second.getByRole('textbox',{name:'Protein goal in grams',exact:true})).toHaveValue('120');
   await second.getByRole('textbox',{name:'Protein goal in grams',exact:true}).fill('150');await expect(page.getByRole('textbox',{name:'Protein goal in grams',exact:true})).toHaveValue('150');
   await page.getByRole('button',{name:'Clear local data',exact:true}).click();
+  await expect(vegan).toHaveAttribute('aria-checked','true');
+  await page.getByRole('button',{name:'Confirm clear'}).click();
   await expect(page.getByRole('status')).toContainText('removed');await expect(second.getByRole('switch',{name:'Vegan',exact:true})).toHaveAttribute('aria-checked','false');
   expect(await page.evaluate(()=>localStorage.getItem('knightbite-user-preferences'))).toBeNull();
   await page.reload();expect(await page.evaluate(()=>localStorage.getItem('knightbite-user-preferences'))).toBeNull();
@@ -70,8 +76,8 @@ test('maps, unavailable status, security headers and small-screen layout',async(
   expect(response?.headers()['content-security-policy']).not.toContain('unsafe-eval');
   await expect(page.getByRole('heading',{name:'The Atrium',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Lunch',exact:true}).click();
-  await page.getByRole('button',{name:'Full menu',exact:true}).click();
-  await page.getByRole('searchbox').fill('CHICKEN NOODLE SOUP');await expect(page.getByRole('heading',{name:'CHICKEN NOODLE SOUP',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
+  await page.getByRole('searchbox').fill('Chicken noodle soup');await expect(page.getByRole('heading',{name:'Chicken noodle soup',exact:true})).toBeVisible();
   await page.goto('/hall/neilson');await expect(page.getByRole('heading',{name:/^(Breakfast|Lunch|Dinner) menu unavailable right now\.$/})).toBeVisible();await expect(page.getByRole('button',{name:/^Add /})).toHaveCount(0);
   await page.setViewportSize({width:320,height:740});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/profile');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
@@ -80,4 +86,29 @@ test('maps, unavailable status, security headers and small-screen layout',async(
   // Text enlargement exercises the same narrow layout constraints as browser zoom.
   await page.addStyleTag({content:'html { font-size: 200%; }'});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
+
+test('compact phone navigation, map controls, food details and full plate', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const lastHall = page.getByRole('link',{name:'Explore The Atrium map and menu'});
+  await expect(lastHall).toBeInViewport({ratio:1});
+  await page.getByRole('button',{name:'Search dining halls'}).click();
+  await page.getByRole('searchbox').fill('Busch');
+  await expect(lastHall).toHaveCount(0);
+  await page.getByRole('link',{name:'Explore Busch Dining Hall map and menu'}).click();
+  await page.getByRole('button',{name:'Hide map'}).click();
+  await expect(page.getByRole('combobox',{name:'Choose a station'})).toBeVisible();
+  await page.getByRole('button',{name:'Show map'}).click();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
+  const rice = page.getByRole('article').filter({hasText:'Synthetic rice'}).first();
+  await rice.locator('summary').click();
+  await expect(rice.getByText('Sodium',{exact:true})).toBeVisible();
+  await rice.getByRole('button',{name:/Add Synthetic rice/}).click();
+  await page.getByRole('button',{name:/^My plate/}).click();
+  await page.getByRole('link',{name:'View full nutrition'}).click();
+  await expect(page.getByRole('region',{name:'Plate totals'})).toContainText('120 kcal');
+  await page.getByRole('link',{name:'Settings'}).click();
+  await page.getByRole('link',{name:'Data & privacy'}).click();
+  await expect(page.getByRole('heading',{name:'Data and privacy'})).toBeVisible();
 });

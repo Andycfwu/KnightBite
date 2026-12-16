@@ -4,10 +4,10 @@ import { TouchEvent, useEffect, useRef, useState } from "react";
 
 import { MacroTotals } from "@/components/plate/MacroTotals";
 import { PlateItemRow } from "@/components/plate/PlateItemRow";
-import { PlateSummary } from "@/components/plate/PlateSummary";
+import Link from "next/link";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { NutritionDisclaimer } from "@/components/ui/NutritionDisclaimer";
-import { hasCompleteNutrition, formatTotal } from "@/lib/nutrition";
+import { hasCompleteNutrition } from "@/lib/nutrition";
 import { Nutrition, Plate } from "@/lib/types";
 
 type PlateDrawerProps = {
@@ -48,7 +48,7 @@ export function PlateDrawer({
   useEffect(() => {
     if (open) {
       setIsRendered(true);
-      setSnapPoint("mid");
+      setSnapPoint("full");
       return;
     }
 
@@ -98,6 +98,7 @@ export function PlateDrawer({
   }, [open]);
 
   const handleStart = (clientY: number, source: "handle" | "content") => {
+    if (window.matchMedia("(min-width: 860px)").matches) return;
     startYRef.current = clientY;
     startTimeRef.current = performance.now();
     startScrollTopRef.current = scrollContainerRef.current?.scrollTop ?? 0;
@@ -149,8 +150,7 @@ export function PlateDrawer({
 
   if (!isRendered) return null;
 
-  const baseTranslate = snapPoint === "full" ? 6 : 40;
-  const translateY = open ? Math.min(Math.max(baseTranslate + dragDelta / 6, 4), 100) : 100;
+  const translateY = open ? Math.min(Math.max(dragDelta / 6, 0), 100) : 100;
   const showNutritionDisclaimer = plate.items.some((item) => item.isCustom || !hasCompleteNutrition(item.nutrition));
 
   return (
@@ -175,13 +175,13 @@ export function PlateDrawer({
         type="button"
         aria-hidden="true"
         tabIndex={-1}
-        className={`sheet-transition absolute inset-0 ${open ? "pointer-events-auto bg-black/32 opacity-100" : "bg-black/0 opacity-0"}`}
+        className={`sheet-transition absolute inset-0 ${open ? "pointer-events-auto bg-black/30 opacity-100" : "bg-black/0 opacity-0"}`}
         onClick={() => onOpenChange(false)}
       />
-      <div className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto max-w-[430px]">
+      <div className="drawer-frame">
         <div
-          style={{ transform: `translateY(${translateY}%)` }}
-          className="sheet-transition flex max-h-[92vh] flex-col overflow-hidden rounded-t-[34px] border border-black/8 bg-[#fafafa] px-4 pb-4 pt-2 shadow-[0_-24px_50px_rgba(23,23,23,0.18)]"
+          style={{ transform: `translateY(${translateY}%)`, height: snapPoint === "mid" ? "68dvh" : "90dvh" }}
+          className="plate-sheet sheet-transition flex flex-col overflow-hidden rounded-t-[18px] border border-black/8 bg-[#fafafa] px-4 pb-4 pt-2 shadow-[0_-24px_50px_rgba(23,23,23,0.18)]"
         >
           <div
             className="sticky top-0 z-10 -mx-4 border-b border-black/6 bg-[#fafafa]/96 px-4 pb-3 pt-1 backdrop-blur-xl"
@@ -191,13 +191,12 @@ export function PlateDrawer({
             onTouchCancel={handleEnd}
           >
             <div className="flex items-center justify-between gap-3">
-              <h2 id="plate-dialog-title" className="sr-only">My Plate</h2>
-              <p id="plate-lifecycle" className="text-xs text-ink/65">Temporary plate · clears on reload</p>
+              <h2 id="plate-dialog-title" className="text-xl font-semibold">My Plate</h2>
+              <p id="plate-lifecycle" className="text-xs text-ink/65">Clears on reload</p>
               <button ref={closeRef} type="button" aria-label="Close plate" onClick={() => onOpenChange(false)} className="rounded-full px-3 py-2 text-sm font-medium">Close</button>
             </div>
-            <PlateSummary totalItems={totalItems} totalCalories={formatTotal(totals, "calories", " kcal")} />
             <div className="mt-3 flex items-center justify-between gap-3">
-              <MacroTotals totals={totals} variant="inline" />
+              {totalItems > 0 && <MacroTotals totals={totals} variant="inline" />}
               {plate.items.length > 0 ? (
                 <button type="button" onClick={onClear} className="shrink-0 text-sm font-medium text-ink/45">
                   Clear
@@ -235,6 +234,7 @@ export function PlateDrawer({
               )}
             </div>
           </div>
+          <Link href="/plate" className="account-primaryButton mt-3" onClick={() => onOpenChange(false)}>View full nutrition →</Link>
         </div>
       </div>
     </dialog>
