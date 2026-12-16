@@ -50,7 +50,7 @@ test('6pm entry selects Dinner; manual meal survives search, filters and plate i
   const meals = page.getByRole('group', { name: 'Choose a meal' });
   await expect(meals.getByRole('button', { name: 'Dinner', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await meals.getByRole('button', { name: 'Breakfast', exact: true }).click();
-  await page.getByRole('button', { name: 'List view', exact: true }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.locator('.livi-panelHeading:visible')).toContainText('Breakfast MENU');
   await page.clock.setFixedTime(new Date('2026-09-11T02:00:00Z'));
   await page.getByRole('searchbox').fill('no-such-food');
@@ -58,7 +58,7 @@ test('6pm entry selects Dinner; manual meal survives search, filters and plate i
   await expect(meals.getByRole('button', { name: 'Breakfast', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('searchbox').fill('');
   await page.getByRole('button', { name: 'Add Synthetic rice', exact: true }).first().click();
-  await page.getByRole('button', { name: 'View your plate', exact: true }).click();
+  await page.getByRole('button', { name: /^My plate/ }).click();
   await expect(page.getByRole('dialog', { name: 'My Plate', exact: true }).getByRole('button', { name: 'Close plate', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(meals.getByRole('button', { name: 'Breakfast', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -81,7 +81,9 @@ test('station statuses use unfiltered meal evidence and empty controls explain o
   await expect(empty).toBeEnabled();
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole('button', { name: 'Breakfast', exact: true }).click();
-  await empty.click();
+  const picker = page.getByRole('combobox', { name: 'Choose a station' });
+  const option = picker.locator('option').filter({ hasText: 'No items listed for breakfast' }).first();
+  await picker.selectOption(await option.getAttribute('value') as string);
   await expect(page.getByRole('heading', { name: 'No items listed for breakfast', exact: true })).toBeVisible();
   await expect(empty).toContainText('No items listed for breakfast');
   await page.goto('/hall/neilson');
@@ -93,7 +95,7 @@ test('station statuses use unfiltered meal evidence and empty controls explain o
 test('Livingston stale Breakfast hint resolves at 6pm and all three distinct meals survive prop refresh', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/preview-check/meals?hall=livingston');
-  await page.getByRole('button', { name: 'List view', exact: true }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Synthetic Livingston dinner roast', exact: true })).toBeVisible();
   for (const [label, dish] of [['Breakfast', 'breakfast omelet'], ['Lunch', 'lunch soup'], ['Dinner', 'dinner roast']] as const) {
     await page.getByRole('button', { name: label, exact: true }).click();
@@ -111,8 +113,8 @@ test('Livingston stale Breakfast hint resolves at 6pm and all three distinct mea
 test('Atrium Nutrislice 6pm selection and manual meal contents survive prop refresh', async ({page})=>{
   await page.goto('/preview-check/meals?hall=atrium');
   await expect(page.getByRole('button',{name:'Dinner',exact:true})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:'List view',exact:true}).click();
-  for(const [meal,dish,count] of [['Breakfast','COUNTRY STYLE GRITS',42],['Lunch','CHICKEN NOODLE SOUP',167],['Dinner','CHICKEN NOODLE SOUP',167]] as const){
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
+  for(const [meal,dish,count] of [['Breakfast','Country style grits',42],['Lunch','Chicken noodle soup',167],['Dinner','Chicken noodle soup',167]] as const){
     await page.getByRole('button',{name:meal,exact:true}).click();
     await page.getByRole('button',{name:'Rerender same menu',exact:true}).click();
     await expect(page.getByRole('button',{name:meal,exact:true})).toHaveAttribute('aria-pressed','true');
@@ -135,7 +137,7 @@ for (const mobile of [false, true]) test(`partial missing Dinner stays selected 
   expect((await page.getByRole('button',{name:'Retry Dinner',exact:true}).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.getByRole('button',{name:'Retry Dinner',exact:true}).click();
   await controls.getByRole('button',{name:'Breakfast',exact:true}).click();
-  await page.getByRole('button',{name:mobile?'Menu':'List view',exact:true}).click();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Synthetic Livingston breakfast omelet',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Add Synthetic Livingston breakfast omelet',exact:true}).click();
   await expect(page.getByRole('status').filter({hasText:'dinner menu loaded.'})).toHaveText('dinner menu loaded.');
@@ -145,7 +147,7 @@ for (const mobile of [false, true]) test(`partial missing Dinner stays selected 
   await controls.getByRole('button',{name:'Dinner',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Synthetic Livingston dinner roast',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Synthetic Livingston breakfast omelet',exact:true})).toHaveCount(0);
-  await page.getByRole('button',{name:mobile?'Open plate':'View your plate',exact:true}).click();
+  await page.getByRole('button',{name: /^My plate/}).click();
   await expect(page.getByRole('dialog')).toContainText('Synthetic Livingston breakfast omelet');
   await expect(page.getByRole('dialog').getByRole('button',{name:'Close plate',exact:true})).toBeFocused();
   await page.keyboard.press('Escape');

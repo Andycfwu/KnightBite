@@ -72,7 +72,7 @@ test("Busch unavailable state preserves the guide, disables search, and invents 
   const html = render(null);
   assert.match(html, /September 8/);
   assert.match(html, /(?:Breakfast|Lunch|Dinner) menu unavailable right now/);
-  assert.match(html, /Approximate station layout/);
+  assert.match(html, /Approximate layout/);
   assert.match(html, /type="search"[^>]*disabled=""/);
   assert.equal((html.match(/aria-label="Explore /g) ?? []).length, 18);
   assert.match(html, /Entrance/);
@@ -87,14 +87,14 @@ test("Busch real menu renders station food, accessible controls and the existing
   assert.match(html, /aria-label="Add SALAD BAR test dish"/);
   assert.match(html, /aria-controls="busch-food-panel"/);
   assert.match(html, /id="busch-food-panel"/);
-  assert.match(html, /aria-label="Open plate"/);
+  assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /Search all Busch menu items/);
-  assert.match(html, /List view/);
+  assert.match(html, />Menu</);
   assert.match(html, /More stations/);
   assert.match(html, /Listed on Rutgers menu/);
   assert.match(html, /Retrieved/);
   // Other halls are offered in the switcher; the active guide must still be Busch's.
-  assert.match(html, /<h1>Busch Dining Hall<\/h1>/);
+  assert.match(html, /<h1[^>]*>Busch Dining Hall<\/h1>/);
   assert.doesNotMatch(html, /livingston-station-map|aria-controls="livingston-food-panel"/);
 });
 

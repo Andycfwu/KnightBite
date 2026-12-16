@@ -53,13 +53,13 @@ test(`analytics-enabled bundle and CSP: ${capturedScript?'captured Vercel script
   await expect.poll(()=>requests.length).toBeGreaterThan(0);
   await page.getByRole('switch',{name:'Vegan',exact:true}).click();
   await page.getByRole('textbox',{name:'Protein goal in grams',exact:true}).fill('9876');
-  await page.getByRole('link',{name:'View your plate',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'My Plate Summary',exact:true})).toBeVisible();
+  await page.getByRole('link',{name: /^My plate/}).click();
+  await expect(page.getByRole('heading',{name:'My plate',exact:true})).toBeVisible();
   await page.goto('/hall/busch');
-  await page.getByRole('button',{name:'Full menu',exact:true}).click();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
   const rice=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic rice',exact:true})});
   await rice.nth(0).getByRole('button').click();
-  await page.getByRole('link',{name:'Your profile',exact:true}).click();
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Protein goal in grams',exact:true})).toHaveValue('9876');
   await expect.poll(()=>requests.some(request=>request.body.dp==='/hall/[hallId]')).toBe(true);
   expect(scriptRequests).toBeGreaterThan(0);
@@ -87,9 +87,9 @@ test('plate dialog has a complete forward/backward keyboard cycle and named quan
     return route.continue();
   });
   await page.goto('/hall/busch');
-  await page.getByRole('button',{name:'Full menu',exact:true}).click();
+  await page.getByRole('button',{name:'Menu',exact:true}).click();
   await page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic rice',exact:true})}).nth(0).getByRole('button').click();
-  const opener=page.getByRole('button',{name:'View your plate',exact:true});
+  const opener=page.getByRole('button',{name: /^My plate/});
   await opener.focus();await page.keyboard.press('Enter');
   const dialog=page.getByRole('dialog',{name:'My Plate',exact:true});
   await expect(dialog).toBeVisible();
@@ -102,7 +102,7 @@ test('plate dialog has a complete forward/backward keyboard cycle and named quan
   await dialog.getByRole('button',{name:'Increase quantity of Synthetic rice, 1 cup',exact:true}).focus();
   await page.keyboard.press('Space');await expect(dialog).toContainText('240 kcal');
   await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
-  await page.getByRole('link',{name:'Your profile',exact:true}).click();
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
   for(const name of ['Vegetarian','Vegan','Nut-Free']) {
     const control=page.getByRole('switch',{name,exact:true});await control.focus();await page.keyboard.press('Space');
     await expect(control).toHaveAttribute('aria-checked','true');await expect(page.getByRole('status')).toContainText('saved in this browser');

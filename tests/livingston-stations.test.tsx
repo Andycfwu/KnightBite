@@ -62,7 +62,7 @@ test("Livingston unavailable state keeps the guide but no food claims, add contr
   const html = render(null);
   assert.match(html, /September 8/);
   assert.match(html, /(?:Breakfast|Lunch|Dinner) menu unavailable right now/);
-  assert.match(html, /Approximate station layout/);
+  assert.match(html, /Approximate layout/);
   assert.equal((html.match(/aria-label="Explore /g) ?? []).length, 7);
   assert.doesNotMatch(html, /aria-label="Add |test dish|Retrieved|Listed on Rutgers|Sample menu|Backup menu/);
 });
@@ -71,9 +71,9 @@ test("Livingston uses real menu content, provides list/search alternatives and r
   const html = render(menu);
   assert.match(html, /SALAD BAR test dish/);
   assert.match(html, /aria-label="Add SALAD BAR test dish"/);
-  assert.match(html, /aria-label="Open plate"/);
+  assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /Search all Livingston menu items/);
-  assert.match(html, /List view/);
+  assert.match(html, />Menu</);
   assert.match(html, /More stations/);
   assert.match(html, /Listed on Rutgers menu/);
   assert.match(html, /Retrieved/);

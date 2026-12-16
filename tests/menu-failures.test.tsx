@@ -191,7 +191,7 @@ for (const outcome of ["null", "throw"] as const) {
 
     const html = renderMenuView(await HomePage());
     assertUnavailableHome(html);
-    assert.equal(html.match(/>TYPICAL HOURS</g)?.length, diningHalls.length, "Menu failure must not change operating-hours status");
+    assert.equal(html.match(/data-hours="open"/g)?.length, diningHalls.length, "Menu failure must not change operating-hours status");
   });
 }
 
@@ -264,7 +264,7 @@ test("closed hall cards still show that menu status is unavailable", async (t) =
 
   const html = renderMenuView(await HomePage());
   assertUnavailableHome(html);
-  assert.equal(html.match(/>OUTSIDE TYPICAL HOURS</g)?.length, diningHalls.length);
+  assert.equal(html.match(/data-hours="closed"/g)?.length, diningHalls.length);
 });
 
 for (const now of [lunchtime, new Date("2026-09-09T01:00:00Z")]) {
@@ -306,7 +306,7 @@ test("a successful hall page retains real menu items, meal controls, plate acces
   const html = renderMenuView(result);
   assert.match(html, /Rutgers test entrée/);
   assert.match(html, /Lunch/);
-  assert.match(html, /Open plate/);
+  assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /Listed on Rutgers menu/);
   assert.ok(html.includes(`Retrieved ${formatUpdatedTime(menu.lastUpdatedAt!)}`));
   assert.doesNotMatch(html, /Backup menu|Sample menu|Menu unavailable/);
@@ -329,5 +329,5 @@ test("Atrium keeps its station guide while unavailable and retains the requested
   const html = renderMenuView(<HallMenuView hall={atrium} menu={null} requestedDate={requestedDate} />);
   assertUnavailableHall(html, requestedDate);
   assert.match(html, /type="search"[^>]*disabled=""/);
-  assert.match(html, /Open plate/);
+  assert.match(html, /aria-haspopup="dialog"/);
 });

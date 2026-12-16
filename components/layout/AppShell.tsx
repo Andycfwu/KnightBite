@@ -9,7 +9,7 @@ import { UserPreferencesProvider } from "@/hooks/useUserPreferences";
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const hasStationMap = pathname === "/hall/livingston" || pathname === "/hall/busch" || pathname === "/hall/neilson" || pathname === "/hall/atrium";
-  const hasWideLayout = hasStationMap || pathname === "/" || pathname === "/plate" || pathname === "/profile";
+  const hasWideLayout = hasStationMap || pathname === "/" || pathname === "/plate" || pathname === "/profile" || pathname === "/privacy";
 
   return (
     <UserPreferencesProvider>

@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Roboto Slab";
+  src: url("/campus/slab.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.livi-page {
+  --display: "Roboto Slab", Georgia, serif;
+  --line: #b99478;
+  --card: #fffdf780;
+  --scarlet: #910e22;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(ellipse at 50% 5%, #fffdf8, transparent 80%);
+}
+.livi-page > :is(.home-content,.livi-content) { width:100%; margin-block:0; }
+.livi-page::after {
+  content:"";
+  margin: auto auto 0;
+  width: min(100%, 1254px);
+  aspect-ratio: 1254/243;
+  max-height: 21vh;
+  background: url("/campus/skyline.webp") bottom center / 100% 100% no-repeat;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.livi-topbar {
+  background:var(--livi-paper);
+  border-color:var(--livi-accent);
+  padding-block:6px;
+  gap:clamp(12px,3vw,48px);
+}
+.livi-brand { gap:7px; color:var(--scarlet); }
+.livi-brandMark {
+  width:50px;
+  height:50px;
+  background:url("/campus/knight.webp") center / contain no-repeat;
+  mix-blend-mode:multiply;
+}
+.livi-wordmark, .livi-page h1, .home-cardBody h2, .livi-hallPicker summary strong,
+.livi-panelHeading h2, .livi-foodSection h3:not(.sr-only), .settings h2,
+.plate-empty h2, .plate-overview > h2, #plate-dialog-title {
+  font-family:var(--display);
+  font-weight:900;
+  line-height:1.18;
+  letter-spacing:-.035em;
+}
+.livi-wordmark { font-size:clamp(25px,2.6vw,36px); }
+.livi-page h1 { font-size:clamp(32px,3.6vw,52px); }
+.main-nav > * { border-radius:0; font-size:16px; font-weight:600; }
+.main-nav [aria-current] { color:var(--scarlet); background:none; box-shadow:inset 0 -3px var(--livi-accent); }
+.main-nav > :hover { background:#f7e5de; }
+.main-nav svg { display:none; }
+.livi-hallPicker summary { padding:4px; background:none; }
+.livi-hallPicker summary strong { font-size:clamp(20px,2vw,28px); }
+.livi-hallPicker summary > svg:first-child { display:none; }
+.livi-hallPicker summary > svg:last-child { color:var(--livi-accent); }
+.livi-hallOptions { background:var(--livi-paper); }
+
+/* Food and map controls */
+.livi-header { border-bottom:1px solid var(--livi-border); padding-block:13px; margin-bottom:14px; }
+.livi-meals,.livi-viewToggle,.livi-filters button,.home-filters button,.livi-search,.livi-stationsCard select {
+  background:var(--card);
+  box-shadow:inset 0 0 0 1px var(--line);
+  color:var(--livi-ink);
+}
+.livi-controls button { color:var(--livi-ink); }
+.livi-viewToggle [aria-pressed=true],.livi-controls [aria-pressed=true]:hover,
+.livi-filters [aria-pressed=true],.home-filters [aria-pressed=true] {
+  background:var(--livi-accent);
+  color:white;
+  box-shadow:none;
+}
+.livi-panelHeading h2 { font-size:26px; }
+.livi-foodList { background:transparent; padding:0; }
+.livi-foodSection h3:not(.sr-only),.livi-listWorkspace .livi-foodSection h3:not(.sr-only) {
+  color:var(--livi-ink);
+  background:#f9dfd6;
+  font-size:18px;
+  padding:7px 10px;
+}
+.food-columns { background:var(--livi-paper); color:var(--livi-ink); }
+.livi-foodRow > button,.plate-quantity button {
+  color:var(--livi-accent);
+  border:1px solid currentColor;
+  background:var(--card);
+}
+.livi-foodDetails summary,.livi-foodTitle::after { color:var(--livi-muted); }
+.livi-foodTitle h4 { font-size:16px; font-weight:650; }
+.livi-mapFootnote button { color:var(--livi-accent); }
+.livi-mapViewport { background:#fffdf9; }
+.livi-mapCanvas { mix-blend-mode:multiply; }
+.livi-legend button[aria-pressed=true] { background:#f9dfd6; }
+@media (min-width:860px) {
+  .livi-workspace:not(.livi-listWorkspace) .livi-foodPanel { padding-left:22px; border-left:1px solid var(--livi-border); }
+  .livi-mapSection { max-height:calc(100dvh - 158px); }
+}
+@media (min-width:860px) and (max-width:1100px) {
+  .livi-topbar { gap:10px; padding-inline:16px; }
+  .main-nav > * { padding-inline:8px; font-size:14px; }
+}
+@media (max-width:859px) {
+  .livi-brandMark { width:42px; height:42px; }
+  .livi-wordmark { font-size:28px; }
+  .livi-page h1 { font-size:30px; }
+  .main-nav { background:var(--livi-paper); border-color:var(--line); }
+  .main-nav > * { font-size:13px; }
+  .main-nav svg { display:block; }
+  .livi-topbar:has(.livi-hallPicker) .livi-brand { width:100%; border-bottom:1px solid var(--livi-accent); padding-bottom:5px; }
+  .livi-topbar:has(.livi-hallPicker) { padding-bottom:0; border:none; }
+  .livi-hallPicker { max-width:calc(100% - 46px); }
+  .livi-hallPicker summary { padding:0; }
+  .livi-header { padding-block:6px; margin-bottom:8px; }
+  .livi-panelHeading h2 { font-size:21px; }
+  .livi-page::after { display:none; }
+}
+
+/* Settings and privacy */
+.settings { width:min(100% - 36px,1024px); }
+.profile-column { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-bottom:20px; }
+.profile-card,.plate-overview,.plate-foodCard.is-detailed {
+  border:1px solid var(--line);
+  background:var(--card);
+  border-radius:14px;
+  padding:20px;
+}
+.settings h2,.plate-empty h2 { font-size:24px; }
+.profile-toggleRow strong,.profile-goalLabel { font-weight:600; font-size:16px; }
+.profile-goalGrid { grid-template-columns:1fr; gap:5px; }
+.profile-goalInput { display:flex; align-items:center; justify-content:space-between; }
+.profile-goalValue { width:105px; padding:6px 12px; background:var(--card); border-color:var(--line); }
+.profile-goalValue input { text-align:center; }
+.plate-nutrientDot { display:inline-block; background:var(--nutrient-color); width:8px; height:8px; border-radius:50%; margin-left:8px; }
+.settings-links a { color:var(--livi-ink); }
+.settings-links :is(a,button):hover { text-decoration:underline; }
+.settings-links a + p { padding-bottom:10px; }
+.settings-links > :is(a:not(:first-child),button) { border-top:1px solid var(--livi-border); }
+.privacy { max-width:none; }
+.privacy::before {
+  content:"";
+  float:right;
+  width:36%;
+  aspect-ratio:590/441;
+  margin:96px 0 20px 35px;
+  background:url("/campus/books.webp") center / contain no-repeat;
+  mix-blend-mode:multiply;
+}
+
+/* Plate and drawer */
+.plate-sheet,.plate-sheet > .sticky { background:var(--livi-paper); }
+.plate-empty { margin:7vh auto; }
+.plate-empty > svg { display:none; }
+.plate-empty::before {
+  content:""; display:block; width:160px; height:130px; margin:0 auto 16px;
+  background:url("/campus/plate.webp") center / contain no-repeat; mix-blend-mode:multiply;
+}
+.plate-layout { column-gap:24px; }
+.plate-overview > h2 { font-size:40px; }
+.plate-macroGrid { grid-template-columns:1fr; }
+.plate-macroCard { display:grid; grid-template-columns:1fr auto; align-items:center; }
+.plate-macroHeading h2 { font-size:16px; letter-spacing:normal; display:inline; }
+.plate-macroValue { text-align:right; font-size:16px; }
+.plate-macroCard > :not(.plate-macroHeading,.plate-macroValue) { grid-column:1/-1; }
+.plate-macroTrack > div { background:var(--nutrient-color); }
+.nutrient-protein { --nutrient-color:#397044; }
+.nutrient-carbs { --nutrient-color:#b36b09; }
+.nutrient-fat { --nutrient-color:#a80c23; }
+.plate-items { border:none; }
+.plate-foodCard.is-detailed { margin-bottom:12px; padding:16px; }
+.plate-foodHeading { align-items:center; }
+.plate-foodHeading h3 { font-size:17px; }
+.plate-art { width:62px; height:46px; flex:none; background:center / contain no-repeat; mix-blend-mode:multiply; }
+.plate-removeItem { margin-left:auto; }
+.plate-quantity { background:none; gap:4px; }
+.plate-quantity > span { font-size:16px; }
+.extra-nutrition { margin-top:16px; }
+@media (max-width:859px) {
+  .profile-column { grid-template-columns:1fr; gap:12px; }
+  .profile-card,.plate-overview,.plate-foodCard.is-detailed { padding:14px; }
+  .settings h2 { font-size:21px; }
+  .privacy::before { display:none; }
+  .privacy::after {
+    content:""; display:block; margin:22px auto 0; width:min(80%,320px); aspect-ratio:590/441;
+    background:url("/campus/books.webp") center / contain no-repeat; mix-blend-mode:multiply;
+  }
+  .plate-overview { margin-bottom:14px; }
+  .plate-overview > h2 { font-size:30px; }
+  .plate-macroGrid { gap:5px; }
+  .plate-art { width:48px; }
+  .plate-foodHeading { gap:8px; }
+}

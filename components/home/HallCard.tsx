@@ -16,32 +16,33 @@ export type HallCardStatus = {
 
 type HallCardProps = {
   hall: DiningHall;
-  description: string;
   href: Route;
   status?: HallCardStatus;
   priority?: boolean;
 };
 
-export function HallCard({ hall, description, href, status, priority = false }: HallCardProps) {
+export function HallCard({ hall, href, status, priority = false }: HallCardProps) {
   const map = HALL_GUIDES[hall.id];
-  const isOpen = status?.state === "open";
+  const title = hall.name.replace(/ Dining (Hall|Commons)$/, "");
 
   return <article className="home-hallCard" aria-labelledby={`home-${hall.id}-title`}>
     <Link href={href} className="home-hallLink" aria-label={`Explore ${hall.name} map and menu`} aria-describedby={`home-${hall.id}-meta home-${hall.id}-hours`}>
-      <div className="home-mapPreview">
-        <Image src={map.image.src} alt={`${map.name} station layout preview`} width={map.image.width} height={map.image.height}
-          sizes="(min-width: 1280px) 560px, (min-width: 700px) 45vw, 90vw" priority={priority} className="home-mapImage" />
-        <span className="home-campusLabel">{map.campus.replace(/ CAMPUS$/, "")}</span>
-        {status ? <span className={`home-openBadge ${isOpen ? "is-open" : "is-closed"}`}><span className="home-statusDot" /><span>{isOpen ? "TYPICAL HOURS" : "OUTSIDE TYPICAL HOURS"}</span>{isOpen && status.mealLabel ? <span className="home-badgeMeal">· {status.mealLabel}</span> : null}</span> : null}
-        <span className="home-mapCaption"><DiningIcon name="map" />Station guide</span>
+      <div className="home-hallArt">
+        <Image src={`/campus/${hall.id}.webp`} alt="" width={720} height={477} unoptimized
+          priority={priority} />
       </div>
-      <div className="home-cardBody">
-        <div className="home-cardHeading"><h2 id={`home-${hall.id}-title`}>{hall.name}</h2><DiningIcon name="arrow" /></div>
-        <div id={`home-${hall.id}-meta`} className="home-stationMeta"><span><DiningIcon name="pin" />{map.zones.length} mapped stations</span><span className="home-cardSource"><span className={status?.menuConfirmed ? "livi-liveDot" : "livi-unknownDot"} />{status?.sourceLabel ?? "Menu status unavailable"}</span></div>
-        <p className="home-hallDescription">{description}</p>
-        <div id={`home-${hall.id}-hours`} className="home-hours"><p>{status?.detail ?? "Explore the station guide and today’s menu"}</p>{status?.updatedLabel ? <span>{status.updatedLabel}</span> : null}</div>
-        <span className="home-exploreButton">Explore map & menu<DiningIcon name="arrow" /></span>
+      <div className="home-cardBody" data-hours={status?.state}>
+        <h2 id={`home-${hall.id}-title`}>{title}{hall.shortName !== title && <small>{hall.shortName}</small>}</h2>
+        <div id={`home-${hall.id}-hours`}>{status?.state === "open" && status.mealLabel !== "Typical hours" && status.mealLabel
+          ? `Typical ${status.mealLabel.toLowerCase()} hours` : status?.detail}</div>
+        <div id={`home-${hall.id}-meta`} className="home-cardSource">
+          <span className={status?.menuConfirmed ? "livi-liveDot" : "livi-unknownDot"} />
+          <span>{status?.sourceLabel ?? "Menu status unavailable"}</span>
+          {status?.updatedLabel && <span className="home-time">{status.updatedLabel}</span>}
+          <span className="sr-only">{map.campus} · {map.zones.length} mapped stations</span>
+        </div>
       </div>
+      <span className="home-arrow"><DiningIcon name="arrow" /></span>
     </Link>
   </article>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { AccountLayout } from "@/components/layout/AccountLayout";
 import { DiningIcon } from "@/components/ui/DiningIcon";
@@ -15,67 +15,44 @@ export function ProfileScreen() {
   const { dietaryPreferences, macroGoals, setDietaryPreference, setMacroGoal, resetMacroGoals, saveStatus, saveMessage, clearLocalPreferences } = useUserPreferences();
   const plate = usePlate();
   const hasAnyGoals = Boolean(macroGoals.protein || macroGoals.carbs || macroGoals.fat);
-  const preferenceCount = Object.values(dietaryPreferences).filter(Boolean).length;
+  const [confirmClear, setConfirmClear] = useState(false);
 
   return (
     <AccountLayout active="profile">
-      <div className="account-pageHeading">
-        <div><p className="account-eyebrow">MAKE IT YOURS</p><h1>Your dining profile</h1><p>A few preferences. A plate that feels more like you.</p></div>
-        <Link href="/plate" className="account-secondaryButton">View your plate<DiningIcon name="arrow" /></Link>
-      </div>
-
-      <section className="profile-intro" aria-label="Your local profile">
-        <span className="profile-introIcon"><DiningIcon name="user" /></span>
-        <div><h2>Your preferences, in one place.</h2><p>Personalize your plate goals and keep your dining preferences close.</p></div>
-        <span className="profile-localBadge"><DiningIcon name="lock" />This browser</span>
-      </section>
+      <h1>Settings</h1>
       <p role="status" className="profile-saveStatus" data-save-status={saveStatus}><span className="account-dot" />{saveMessage}</p>
 
       <div className="profile-layout">
         <div className="profile-column">
-          <ProfileCard title="Dietary Preferences" icon="leaf" trailing={<span className="account-countBadge">{preferenceCount} selected</span>}>
-            <p className="account-cardDescription">Save the preferences that matter to you.</p>
+          <ProfileCard title="Dietary preferences" icon="leaf">
             <div className="profile-toggles">
-              <ToggleRow label="Vegetarian" description="Your preference for meat-free meals" checked={dietaryPreferences.vegetarian} onChange={() => setDietaryPreference("vegetarian", !dietaryPreferences.vegetarian)} />
-              <ToggleRow label="Vegan" description="Your preference for plant-based meals" checked={dietaryPreferences.vegan} onChange={() => setDietaryPreference("vegan", !dietaryPreferences.vegan)} />
-              <ToggleRow label="Nut-Free" description="Your preference to avoid nuts" checked={dietaryPreferences.nutFree} onChange={() => setDietaryPreference("nutFree", !dietaryPreferences.nutFree)} />
+              <ToggleRow label="Vegetarian" checked={dietaryPreferences.vegetarian} onChange={() => setDietaryPreference("vegetarian", !dietaryPreferences.vegetarian)} />
+              <ToggleRow label="Vegan" checked={dietaryPreferences.vegan} onChange={() => setDietaryPreference("vegan", !dietaryPreferences.vegan)} />
+              <ToggleRow label="Nut-Free" checked={dietaryPreferences.nutFree} onChange={() => setDietaryPreference("nutFree", !dietaryPreferences.nutFree)} />
             </div>
-            <p className="profile-preferenceNote">These saved preferences do not filter menus. Use each menu’s filters to find explicit Rutgers labels; missing labels do not establish allergy safety.</p>
+            <p className="profile-preferenceNote">Preferences don’t filter menus. Missing labels don’t establish allergy safety.</p>
           </ProfileCard>
 
-          <ProfileCard title="Plate Goals" icon="target" id="plate-goals" trailing={hasAnyGoals ? <button type="button" onClick={resetMacroGoals} className="profile-resetGoals">Reset goals</button> : null}>
-            <p className="account-cardDescription">Set optional macro goals for your plate summary. Leave a field empty to see totals without a target.</p>
+          <ProfileCard title="Plate goals" icon="target" id="plate-goals" trailing={hasAnyGoals ? <button type="button" onClick={resetMacroGoals} className="profile-resetGoals">Reset goals</button> : null}>
+            <p className="account-cardDescription">Optional per plate. Leave blank for no target.</p>
             <div className="profile-goalGrid">
               <GoalInput label="Protein" nutrient="protein" value={macroGoals.protein} onChange={(value) => setMacroGoal("protein", value)} />
               <GoalInput label="Carbs" nutrient="carbs" value={macroGoals.carbs} onChange={(value) => setMacroGoal("carbs", value)} />
               <GoalInput label="Fat" nutrient="fat" value={macroGoals.fat} onChange={(value) => setMacroGoal("fat", value)} />
             </div>
-            <Link href="/plate" className="profile-inlineLink">See your goals on your plate<DiningIcon name="arrow" /></Link>
           </ProfileCard>
         </div>
-
-        <div className="profile-column">
-          <ProfileCard title="Meal Swipe & RU Express" icon="card">
-            <p className="account-cardDescription">Your Rutgers meal account, one step away.</p>
-            <div className="profile-balancePanel">
-              <span className="profile-balanceIcon"><DiningIcon name="card" /></span>
-              <h3>Check your official balance</h3>
-              <p>Sign in to Rutgers to view meal swipes, RU Express funds, and account details.</p>
-              <span className="profile-externalLabel">Managed by Rutgers</span>
-            </div>
-            <Link href={RU_EXPRESS_ACCOUNT_URL} target="_blank" rel="noreferrer" className="account-primaryButton profile-accountLink">Open RU Express<DiningIcon name="external" /></Link>
-            <p className="profile-accountNote">KnightBite does not read private Rutgers account balances directly. Opens the official Rutgers NetID sign-in in a new tab.</p>
-          </ProfileCard>
-
-          <ProfileCard title="Data in this browser" icon="lock">
-            <p className="account-cardDescription">Preferences and goals are stored only in this browser, until you clear them. Anyone using this browser profile can see them. Plates are temporary and clear on reload.</p>
-            <div className="profile-dataActions">
-              <Link href="/privacy">Data and privacy details<DiningIcon name="arrow" /></Link>
-              <button type="button" onClick={() => { clearLocalPreferences(); plate.clearPlate(); }}><DiningIcon name="trash" />Clear local data</button>
-            </div>
-            <p className="profile-accountNote">Clearing removes saved KnightBite preferences and resets this plate. It does not delete hosting or analytics records.</p>
-          </ProfileCard>
-        </div>
+        <section className="settings-links">
+          <Link href={RU_EXPRESS_ACCOUNT_URL} target="_blank" rel="noreferrer">Meal swipes & RU Express <DiningIcon name="external" /></Link>
+          <p>Opens Rutgers NetID in a new tab. KnightBite can’t read your balance.</p>
+          <Link href="/privacy">Data & privacy <DiningIcon name="arrow" /></Link>
+          <button type="button" aria-expanded={confirmClear} onClick={() => setConfirmClear(!confirmClear)}>Clear local data <DiningIcon name="trash" /></button>
+          {confirmClear && <div>
+            <p>Remove preferences and goals from this browser and reset your plate? Hosting and analytics records will remain.</p>
+            <button type="button" onClick={() => setConfirmClear(false)}>Cancel</button>
+            <button type="button" onClick={() => { clearLocalPreferences(); plate.clearPlate(); setConfirmClear(false); }}>Confirm clear</button>
+          </div>}
+        </section>
       </div>
     </AccountLayout>
   );
@@ -98,9 +75,9 @@ function GoalInput({ label, nutrient, value, onChange }: { label: string; nutrie
   </label>;
 }
 
-function ToggleRow({ label, description, checked, onChange }: { label: string; description: string; checked: boolean; onChange: () => void }) {
+function ToggleRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={onChange} className="profile-toggleRow">
-    <span><strong>{label}</strong><small>{description}</small></span>
+    <span><strong>{label}</strong></span>
     <span className="profile-switch" aria-hidden="true"><span>{checked ? <DiningIcon name="check" /> : null}</span></span>
   </button>;
 }

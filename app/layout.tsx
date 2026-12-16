@@ -7,6 +7,7 @@ import "./globals.css";
 import "./livingston.css";
 import "./home.css";
 import "./account.css";
+import "./campus.css";
 
 export const metadata: Metadata = {
   title: "KnightBite",

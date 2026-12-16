@@ -23,7 +23,7 @@ test('Atrium failure settles with the requested Rutgers date and usable mobile n
   await expect(page.getByRole('article')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText(/Backup menu|Sample menu|Retrieved|Updated recently|Wednesday, September 9|Loading your dining hall/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  const navigation = page.getByRole('navigation', { name: 'Dining navigation', exact: true });
+  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
   await navigation.getByRole('button', { name: 'My plate', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'My Plate', exact: true })).toContainText('Your plate is empty');
   await page.keyboard.press('Escape');

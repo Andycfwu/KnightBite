@@ -84,8 +84,8 @@ test("Atrium real and sample rendering reuse menu, search and plate behavior", (
   assert.match(html, /aria-label="Add PI PIZZA test dish"/);
   assert.match(html, /aria-controls="atrium-food-panel"/);
   assert.match(html, /Search all The Atrium menu items/);
-  assert.match(html, /aria-label="Open plate"/);
-  assert.match(html, /List view/);
+  assert.match(html, /aria-haspopup="dialog"/);
+  assert.match(html, />Menu</);
   assert.match(html, /More stations/);
   assert.match(html, /Retrieved/);
   const sample = render({ ...menu, isLiveData: false });
